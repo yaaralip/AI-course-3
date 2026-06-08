@@ -1,0 +1,3 @@
+email_id,note,action_policy=tentative,action_policy=reply
+m03,"BOUNDARY CASE: date present, time missing ('sometime in the afternoon')",created,needs_info
+m12,"RULES-MISS + BOUNDARY: soft phrasing ('quick chat'), relative day, no time",created,needs_info

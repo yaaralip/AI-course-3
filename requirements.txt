@@ -1,0 +1,19 @@
+# --- Core LLM ---
+anthropic==0.103.1            # Claude API client (meeting detection + extraction)
+
+# --- Google APIs (live mode only; mock mode runs without them) ---
+google-api-python-client==2.149.0
+google-auth==2.35.0
+google-auth-oauthlib==1.2.1
+google-auth-httplib2==0.2.0
+
+# --- Config ---
+python-dotenv==1.2.1          # .env loading
+
+# --- Reporting / experiments ---
+matplotlib==3.10.8
+pandas==2.4.2
+
+# --- Tests ---
+pytest==9.0.3
+pytest-cov==7.1.0

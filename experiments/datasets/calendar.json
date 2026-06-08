@@ -1,0 +1,9 @@
+{
+  "_comment": "Mock calendar = the user's existing busy slots. check_availability() tests new meeting requests against these. m07 (Fri 2026-06-12 16:00) deliberately collides with the dentist block below to exercise the 'busy -> decline' path.",
+  "busy": [
+    { "summary": "Dentist",        "start": "2026-06-12T15:30:00", "end": "2026-06-12T16:30:00" },
+    { "summary": "Standup",        "start": "2026-06-09T09:00:00", "end": "2026-06-09T09:30:00" },
+    { "summary": "Lunch & learn",  "start": "2026-06-16T12:00:00", "end": "2026-06-16T13:00:00" },
+    { "summary": "Gym",            "start": "2026-06-18T07:00:00", "end": "2026-06-18T08:00:00" }
+  ]
+}

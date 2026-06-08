@@ -1,0 +1,30 @@
+# --- Secrets (NEVER commit) ---
+.env
+token.json
+credentials.json
+client_secret*.json
+*.pickle
+
+# --- Filled submission cover (contains ID-card numbers / PII) ---
+# The repo is public; the cover goes to Moodle, not GitHub.
+# The blank template and instructions ARE tracked.
+submission/noamayar-ex03.docx
+submission/noamayar-ex03.pdf
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+
+# --- Keep generated experiment artifacts out of source control noise ---
+# (output/*.png and *.csv are committed intentionally as deliverables;
+#  uncomment the next line if you prefer to regenerate them)
+# output/

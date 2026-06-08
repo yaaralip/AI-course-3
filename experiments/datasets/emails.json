@@ -1,0 +1,224 @@
+{
+  "_comment": "Labeled evaluation dataset. 'label' holds ground-truth used for (a) simulating the LLM in MOCK_MODE and (b) scoring detection accuracy in experiments. In live mode the LLM ignores 'label' and reads the raw text. 'reference_date' is the simulated 'today' so relative dates ('tomorrow') resolve deterministically.",
+  "reference_date": "2026-06-08",
+  "emails": [
+    {
+      "id": "m01",
+      "from": "dana.cohen@startup.io",
+      "to": "me@gmail.com",
+      "subject": "Coffee next week?",
+      "body": "Hey, it was great bumping into you. Want to grab a coffee and catch up? How about Tuesday June 16th at 10:00 at the cafe on Rothschild? Let me know if that works.",
+      "date_received": "2026-06-08T08:12:00",
+      "label": {
+        "is_meeting": true,
+        "date": "2026-06-16",
+        "start_time": "10:00",
+        "end_time": null,
+        "participants": ["dana.cohen@startup.io"],
+        "location": "Cafe on Rothschild",
+        "title": "Coffee with Dana Cohen",
+        "note": "free-text invite, no calendar invite, missing end time"
+      }
+    },
+    {
+      "id": "m02",
+      "from": "pm@acme-corp.com",
+      "to": "me@gmail.com",
+      "subject": "Sync on Q3 roadmap",
+      "body": "Let's lock the roadmap sync. Proposing tomorrow 14:00-15:00, conference room B. Yossi and Maya will join too.",
+      "date_received": "2026-06-08T09:03:00",
+      "label": {
+        "is_meeting": true,
+        "date": "2026-06-09",
+        "start_time": "14:00",
+        "end_time": "15:00",
+        "participants": ["pm@acme-corp.com", "yossi@acme-corp.com", "maya@acme-corp.com"],
+        "location": "Conference room B",
+        "title": "Q3 roadmap sync",
+        "note": "relative date 'tomorrow', explicit time range, multiple participants"
+      }
+    },
+    {
+      "id": "m03",
+      "from": "recruiter@bigtech.com",
+      "to": "me@gmail.com",
+      "subject": "Interview scheduling",
+      "body": "We'd love to move forward. Are you available for a 45-minute screening call? I was thinking Thursday June 18, sometime in the afternoon - what time suits you?",
+      "date_received": "2026-06-08T11:40:00",
+      "label": {
+        "is_meeting": true,
+        "date": "2026-06-18",
+        "start_time": null,
+        "end_time": null,
+        "participants": ["recruiter@bigtech.com"],
+        "location": null,
+        "title": "Screening call",
+        "note": "BOUNDARY CASE: date present, time missing ('sometime in the afternoon')"
+      }
+    },
+    {
+      "id": "m04",
+      "from": "prof.levi@biu.ac.il",
+      "to": "me@gmail.com",
+      "subject": "Thesis meeting",
+      "body": "Shalom, let's meet to go over your draft. Monday at 12:30 in my office (building 503, room 14). Should take about half an hour.",
+      "date_received": "2026-06-08T07:30:00",
+      "label": {
+        "is_meeting": true,
+        "date": "2026-06-15",
+        "start_time": "12:30",
+        "end_time": "13:00",
+        "participants": ["prof.levi@biu.ac.il"],
+        "location": "Building 503, room 14",
+        "title": "Thesis meeting",
+        "note": "relative weekday 'Monday', duration in words ('half an hour')"
+      }
+    },
+    {
+      "id": "m05",
+      "from": "team@devconf.org",
+      "to": "me@gmail.com",
+      "subject": "Your DevConf 2026 ticket",
+      "body": "Thanks for registering! DevConf 2026 takes place on September 3rd. Your ticket is attached. See the full agenda on our site.",
+      "date_received": "2026-06-08T06:00:00",
+      "label": {
+        "is_meeting": false,
+        "date": null,
+        "start_time": null,
+        "end_time": null,
+        "participants": [],
+        "location": null,
+        "title": null,
+        "note": "TRAP: contains a date + event words but is NOT a 1:1 invitation to schedule"
+      }
+    },
+    {
+      "id": "m06",
+      "from": "noreply@bank.example",
+      "to": "me@gmail.com",
+      "subject": "Your monthly statement is ready",
+      "body": "Your June statement is now available. Log in to view your balance and recent transactions.",
+      "date_received": "2026-06-08T05:20:00",
+      "label": {
+        "is_meeting": false,
+        "date": null, "start_time": null, "end_time": null,
+        "participants": [], "location": null, "title": null,
+        "note": "clear non-meeting (transactional)"
+      }
+    },
+    {
+      "id": "m07",
+      "from": "alex@partner.co",
+      "to": "me@gmail.com",
+      "subject": "Re: catching up",
+      "body": "Sounds good. Can we hop on a quick call this Friday at 16:00? 30 minutes should be enough. I'll send a dial-in.",
+      "date_received": "2026-06-08T13:15:00",
+      "label": {
+        "is_meeting": true,
+        "date": "2026-06-12",
+        "start_time": "16:00",
+        "end_time": "16:30",
+        "participants": ["alex@partner.co"],
+        "location": "Phone / dial-in",
+        "title": "Quick call with Alex",
+        "note": "BUSY-SLOT case: collides with an existing calendar event -> expect decline"
+      }
+    },
+    {
+      "id": "m08",
+      "from": "newsletter@medium.example",
+      "to": "me@gmail.com",
+      "subject": "5 ideas worth your weekend",
+      "body": "This week: prompt engineering, vector search, and a great read on agents. Happy reading!",
+      "date_received": "2026-06-07T18:00:00",
+      "label": {
+        "is_meeting": false,
+        "date": null, "start_time": null, "end_time": null,
+        "participants": [], "location": null, "title": null,
+        "note": "newsletter, mentions agent topics but no scheduling intent"
+      }
+    },
+    {
+      "id": "m09",
+      "from": "client@enterprise.example",
+      "to": "me@gmail.com",
+      "subject": "Kickoff",
+      "body": "Great to have you on board. Let's do the project kickoff. Does June 22 at 09:00 work for a one-hour session over Zoom?",
+      "date_received": "2026-06-08T15:42:00",
+      "label": {
+        "is_meeting": true,
+        "date": "2026-06-22",
+        "start_time": "09:00",
+        "end_time": "10:00",
+        "participants": ["client@enterprise.example"],
+        "location": "Zoom",
+        "title": "Project kickoff",
+        "note": "explicit date, time, duration, remote location"
+      }
+    },
+    {
+      "id": "m10",
+      "from": "sara@vendor.example",
+      "to": "me@gmail.com",
+      "subject": "lunch sometime?",
+      "body": "We should totally grab lunch one of these days. No rush, whenever you're free!",
+      "date_received": "2026-06-08T12:05:00",
+      "label": {
+        "is_meeting": false,
+        "date": null, "start_time": null, "end_time": null,
+        "participants": ["sara@vendor.example"], "location": null, "title": null,
+        "note": "BOUNDARY/TRAP: social intent to meet but NO concrete date -> not schedulable"
+      }
+    },
+    {
+      "id": "m11",
+      "from": "yael@design.studio",
+      "to": "me@gmail.com",
+      "subject": "the deck",
+      "body": "Loved your notes! Let's get together next Wednesday at 11:00 to walk through the deck - just come by my office.",
+      "date_received": "2026-06-08T10:10:00",
+      "label": {
+        "is_meeting": true,
+        "date": "2026-06-10",
+        "start_time": "11:00",
+        "end_time": null,
+        "participants": ["yael@design.studio"],
+        "location": "Yael's office",
+        "title": "Walk through the deck",
+        "note": "RULES-MISS: no rule keyword ('get together'), relative date 'next Wednesday' -> classic rules fail; LLM catches it"
+      }
+    },
+    {
+      "id": "m12",
+      "from": "omer@ngo.org",
+      "to": "me@gmail.com",
+      "subject": "quick chat",
+      "body": "Do you have 20 minutes Thursday afternoon? Would love to get your take on the proposal before we submit.",
+      "date_received": "2026-06-08T14:25:00",
+      "label": {
+        "is_meeting": true,
+        "date": "2026-06-11",
+        "start_time": null,
+        "end_time": null,
+        "participants": ["omer@ngo.org"],
+        "location": null,
+        "title": "Chat about the proposal",
+        "note": "RULES-MISS + BOUNDARY: soft phrasing ('quick chat'), relative day, no time"
+      }
+    },
+    {
+      "id": "m13",
+      "from": "notes-bot@workspace.example",
+      "to": "me@gmail.com",
+      "subject": "Meeting notes ready",
+      "body": "Your notes from the June 5 strategy call are now ready to review in the shared drive.",
+      "date_received": "2026-06-08T03:00:00",
+      "label": {
+        "is_meeting": false,
+        "date": null, "start_time": null, "end_time": null,
+        "participants": [], "location": null, "title": null,
+        "note": "RULES-FALSE-POSITIVE: contains 'meeting' + 'call' + a date but is an automated notice, not an invite; LLM correctly rejects"
+      }
+    }
+  ]
+}
